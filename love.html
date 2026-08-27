@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#050505;
+color:white;
+font-family:Arial,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+text-align:center;
+overflow:hidden;
+padding:20px;
+}
+
+.container{
+max-width:700px;
+position:relative;
+z-index:2;
+}
+
+h1{
+color:#ff2d55;
+font-size:42px;
+margin-bottom:25px;
+animation:glow 2s infinite;
+}
+
+p{
+font-size:22px;
+line-height:1.8;
+margin-bottom:20px;
+}
+
+@keyframes glow{
+0%{text-shadow:0 0 10px #ff2d55;}
+50%{text-shadow:0 0 30px #ff2d55;}
+100%{text-shadow:0 0 10px #ff2d55;}
+}
+
+button{
+background:#ff4d6d;
+color:white;
+border:none;
+padding:15px 35px;
+font-size:18px;
+border-radius:30px;
+cursor:pointer;
+box-shadow:0 0 20px #ff4d6d;
+margin:20px 0;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.heart{
+position:fixed;
+color:red;
+pointer-events:none;
+animation:float 5s linear infinite;
+z-index:1;
+}
+
+@keyframes float{
+from{
+transform:translateY(100vh);
+opacity:1;
+}
+to{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>❤️ Garima × Sagar ❤️</h1>
+
+<p>
+"Until I Found You"<br><br>
+I never knew what true love felt like...<br>
+Until I found you. ❤️
+</p>
+
+<button onclick="openSurprise()">🎁 Open Your Surprise</button>
+
+<p>
+Happy Birthday, Sagar 🎂<br>
+Forever Yours,<br>
+<b>Garima 💖</b>
+</p>
+
+<audio id="music" autoplay loop>
+<source src="song3.mp3" type="audio/mpeg">
+</audio>
+<script>
+
+// ❤️ Background music play karne ki koshish
+const music = document.getElementById("music");
+
+window.addEventListener("load", () => {
+    music.play().catch(() => {
+        document.body.addEventListener("click", () => {
+            music.play();
+        }, { once: true });
+    });
+});
+
+// ❤️ Falling Hearts
+setInterval(function(){
+
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*20) + "px";
+    heart.style.animationDuration = (4 + Math.random()*3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function(){
+        heart.remove();
+    },7000);
+
+},300);
+
+// ❤️ Next Page
+function openSurprise(){
+    window.location.href = "surprise.html";
+}
+
+</script>
+
+</div>
+
+</body>
+</html>

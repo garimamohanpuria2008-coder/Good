@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Feelings ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:black;
+color:white;
+font-family:Georgia, serif;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:30px;
+overflow:auto;
+animation:slideUp 1.2s ease;
+}
+
+.container{
+max-width:800px;
+background:rgba(255,255,255,0.08);
+padding:35px;
+border-radius:20px;
+box-shadow:0 0 25px #ff4d88;
+text-align:center;
+backdrop-filter:blur(5px);
+}
+
+h1{
+color:#ff4d88;
+margin-bottom:25px;
+font-size:38px;
+}
+
+p{
+font-size:20px;
+line-height:1.9;
+white-space:pre-line;
+}
+
+button{
+margin-top:25px;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff4d88;
+color:white;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 0 15px pink;
+}
+
+@keyframes slideUp{
+from{
+transform:translateY(100%);
+opacity:0;
+}
+to{
+transform:translateY(0);
+opacity:1;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="sweet.mp3" type="audio/mp3">
+</audio>
+
+
+<div class="container">
+
+<h1>My Feelings ❤️</h1>
+
+<p id="typing"></p>
+
+<button onclick="playMusic()">Play Music 🎵</button>
+
+<button onclick="location.href='forever.html'">
+Last Surprise ❤️
+</button>
+
+</div>
+
+
+<script>
+
+const text = `Dear Sagar ❤️,
+
+Kabhi kabhi mujhe lagta hai ki words kabhi bhi meri feelings ko poori tarah express nahi kar sakte. But you know that words matters the most for me.
+
+Thank you meri life me aane ke liye. Tumne meri life ko itna beautiful bana diya jitna maine kabhi socha bhi nahi tha.
+
+Tumhari happiness meri happiness hai.
+Aur tum... mere favourite person ho. ❤️
+
+Har din bas yehi dua karti hu ki tum hamesha khush raho, healthy raho au Mere raho!!!!.
+
+Agar mujhe ek hi wish maangni ho...
+To bas itni si hogi ki tum hamesha meri life ka sabse khoobsurat hissa bane raho.
+many many returns of the day and may your all wishes come true...
+
+
+Even if we are apart by the distance but not by the heart, and you know that...i do love you a lot even if you're not perfect, because you are perfect for me and i hope i'm perfect for you too.....
+
+
+I wanted to make this day more special for you but you know that i'm bounded with many things.
+
+I'm so greatful, that you are in my life...meri grammar mistakes ko ignore karna. please!!
+
+You know what! tumhare andar vo lagbhag qualities hai jo mujhe mere partner me chahiye thi.....
+
+
+Ykw!i want to be that person in your life with whom you can share anything without thinking twice....
+
+I hope you like my efforts....
+
+I Love You So Much... ❤️
+
+Happy Birthday, Meri Jaan. 🎂❤️
+
+Forever Yours,
+Garima ❤️`;
+
+let i=0;
+
+function typeWriter(){
+if(i<text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+typeWriter();
+
+
+function playMusic(){
+document.getElementById("bgMusic").play();
+}
+
+</script>
+
+</body>
+</html>

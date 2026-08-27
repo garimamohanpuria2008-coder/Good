@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#000;
+display:flex;
+justify-content:center;
+align-items:flex-start;
+min-height:100vh;
+overflow-y:auto;
+overflow-x:hidden;
+font-family:Georgia,serif;
+color:white;
+text-align:center;
+position:relative;
+padding:40px 0;
+}
+
+.container{
+padding:30px;
+animation:fadeIn 2s ease;
+z-index:2;
+max-width:800px;
+width:100%;
+margin:auto;
+}
+
+h1{
+font-size:45px;
+color:#ff4d6d;
+animation:glow 2s infinite alternate;
+}
+
+p{
+font-size:22px;
+line-height:1.8;
+margin-top:25px;
+}
+
+.signature{
+margin-top:35px;
+font-size:26px;
+color:#ffb3c6;
+}
+
+#ending{
+margin-top:60px;
+font-size:30px;
+color:#ffd6e0;
+opacity:0;
+animation:showEnd 4s forwards;
+animation-delay:6s;
+}
+
+.heart{
+position:fixed;
+color:#ff4d6d;
+opacity:.8;
+pointer-events:none;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100vh);
+opacity:0;
+}
+100%{
+transform:translateY(110vh);
+opacity:1;
+}
+}
+
+@keyframes glow{
+from{
+text-shadow:0 0 10px #ff4d6d;
+}
+to{
+text-shadow:0 0 35px #ff4d6d;
+}
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes showEnd{
+to{
+opacity:1;
+}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>I Love You So Much ❤️</h1>
+
+<p>
+No matter what happens... ❤️<br><br>
+
+You will always be the most special person in my life.<br><br>
+
+Thank you for every smile,<br>
+every laugh,<br>
+every memory,<br>
+and every beautiful moment we shared together. 💖<br><br>
+
+I promise that I'll always care for you,<br>
+always stand by your side,<br>
+and always love you...<br><br>
+
+Today... Tomorrow... Forever... ❤️
+</p>
+
+<div class="signature">
+Forever Yours ❤️<br>
+Garima
+</div>
+
+<div id="ending">
+✨ The End... ❤️<br><br>
+But Our Love Story Never Ends... ♾️💖
+</div>
+
+</div>
+<script>
+
+for(let i=0;i<60;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(15+Math.random()*20)+"px";
+
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+heart.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(heart);
+
+}
+
+// Automatically scroll to the ending
+setTimeout(()=>{
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+},8000);
+
+</script>
+
+</body>
+</html>

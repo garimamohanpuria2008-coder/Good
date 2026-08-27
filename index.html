@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sagar ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:linear-gradient(180deg,#000,#1a001a,#330033);
+font-family:Arial,sans-serif;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+text-align:center;
+}
+
+.hero{
+z-index:5;
+}
+
+h1{
+font-size:45px;
+color:#ff4d6d;
+text-shadow:0 0 20px #ff4d6d;
+margin-bottom:15px;
+}
+
+p{
+font-size:22px;
+margin-bottom:20px;
+}
+
+#countdown{
+font-size:28px;
+color:gold;
+margin-bottom:25px;
+}
+
+button{
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:40px;
+background:#ff2d55;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#birthdayArea{
+display:none;
+flex-direction:column;
+align-items:center;
+}
+
+.cake{
+position:relative;
+width:240px;
+height:260px;
+cursor:pointer;
+margin-top:20px;
+}
+
+.layer1{
+position:absolute;
+bottom:0;
+left:20px;
+width:200px;
+height:70px;
+background:#ffb6c1;
+border-radius:15px;
+}
+
+.layer2{
+position:absolute;
+bottom:60px;
+left:40px;
+width:160px;
+height:60px;
+background:#ff8fab;
+border-radius:15px;
+}
+
+.layer3{
+position:absolute;
+bottom:110px;
+left:60px;
+width:120px;
+height:50px;
+background:#ffd6e0;
+border-radius:15px;
+}
+
+.icing{
+position:absolute;
+top:82px;
+left:60px;
+width:120px;
+height:15px;
+background:white;
+border-radius:20px;
+}
+.candle{
+position:absolute;
+bottom:160px;
+width:8px;
+height:35px;
+background:white;
+border-radius:4px;
+}
+
+.c1{left:72px;}
+.c2{left:95px;}
+.c3{left:118px;}
+.c4{left:141px;}
+.c5{left:164px;}
+
+.flame{
+position:absolute;
+top:-18px;
+left:-2px;
+width:12px;
+height:18px;
+background:gold;
+border-radius:50% 50% 50% 50%;
+box-shadow:0 0 20px orange;
+animation:flicker .4s infinite alternate;
+}
+
+@keyframes flicker{
+from{
+transform:scale(1);
+opacity:1;
+}
+to{
+transform:scale(.8);
+opacity:.7;
+}
+}
+
+#wish{
+display:none;
+margin-top:25px;
+font-size:34px;
+color:#ffd700;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+50%{
+opacity:.3;
+}
+}
+
+.floating{
+position:fixed;
+pointer-events:none;
+animation:floatUp 6s linear forwards;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero" id="home">
+
+<h1>Happy Birthday Sagar ❤️</h1>
+
+<p>Someone made this surprise just for you 💖</p>
+
+<h2 id="countdown">Loading...</h2>
+
+<button onclick="window.location.href='love.html'">
+Click Here Baby ❤️
+</button>
+
+</div>
+
+<div id="birthdayArea">
+
+<h1>🎉 Happy Birthday 🎉</h1>
+
+<div class="cake" id="cake">
+
+<div class="layer1"></div>
+<div class="layer2"></div>
+<div class="layer3"></div>
+<div class="icing"></div>
+
+<div class="candle c1"><div class="flame"></div></div>
+<div class="candle c2"><div class="flame"></div></div>
+<div class="candle c3"><div class="flame"></div></div>
+<div class="candle c4"><div class="flame"></div></div>
+<div class="candle c5"><div class="flame"></div></div>
+
+</div>
+
+<h2 id="wish">✨ Make A Wish ✨</h2>
+
+</div>
+
+<audio id="song">
+<source src="happybirthday.mp3" type="audio/mpeg">
+</audio>
+<script>
+
+const birthday = new Date("August 31, 2026 00:00:00").getTime();
+
+const timer = setInterval(function(){
+
+const now = new Date().getTime();
+const distance = birthday - now;
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/60000);
+const seconds = Math.floor((distance%(1000*60))/1000);
+
+if(distance > 0){
+
+document.getElementById("countdown").innerHTML =
+"🎂 " + days + " Days " + hours + " Hours " +
+minutes + " Minutes " + seconds + " Seconds";
+
+}else{
+
+clearInterval(timer);
+
+document.getElementById("home").style.display="none";
+document.getElementById("birthdayArea").style.display="flex";
+
+document.getElementById("song").play().catch(()=>{});
+
+}
+
+},1000);
+
+
+// Cake Click
+
+const cake = document.getElementById("cake");
+
+cake.onclick = function(){
+
+// Blow candles
+document.querySelectorAll(".flame").forEach(function(f){
+f.style.display="none";
+});
+
+document.getElementById("wish").style.display="block";
+
+// Hearts + Balloons + Confetti
+const items=["❤️","💖","💕","💝","🎈","🎈","🎈","🎊","🎉","✨"];
+
+for(let i=0;i<180;i++){
+
+let e=document.createElement("div");
+
+e.className="floating";
+e.innerHTML=items[Math.floor(Math.random()*items.length)];
+
+e.style.left=Math.random()*100+"vw";
+e.style.bottom="-40px";
+e.style.fontSize=(20+Math.random()*30)+"px";
+e.style.animationDuration=(4+Math.random()*3)+"s";
+
+document.body.appendChild(e);
+
+setTimeout(()=>{
+e.remove();
+},7000);
+
+}
+
+// Go to next page
+setTimeout(function(){
+window.location.href="love.html";
+},4000);
+
+};
+
+</script>
+<script>
+
+// ⭐ Twinkling Stars
+setInterval(function(){
+
+let star=document.createElement("div");
+
+star.innerHTML="✨";
+star.style.position="fixed";
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+star.style.fontSize=(8+Math.random()*15)+"px";
+star.style.opacity=Math.random();
+star.style.pointerEvents="none";
+
+document.body.appendChild(star);
+
+setTimeout(function(){
+star.remove();
+},2000);
+
+},300);
+
+
+// ❤️ Floating Hearts (Home Screen)
+setInterval(function(){
+
+if(document.getElementById("home").style.display==="none") return;
+
+let heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+heart.className="floating";
+heart.style.left=Math.random()*100+"vw";
+heart.style.bottom="-30px";
+heart.style.fontSize=(18+Math.random()*20)+"px";
+heart.style.animationDuration="6s";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+heart.remove();
+},6000);
+
+},700);
+
+</script>
+
+</body>
+</html>
